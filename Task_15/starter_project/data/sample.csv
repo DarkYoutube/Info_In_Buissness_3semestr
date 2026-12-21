@@ -1,0 +1,14 @@
+type;recipient;message;expectedSuccess
+# === Корректные записи ===
+EMAIL;user@example.com;Meeting moved;true
+SMS;+79990000000;Code 1234;true
+INTERNAL;u-100;Task updated;true
+# === Ошибки валидации ===
+EMAIL;user;Bad email without at;false
+SMS;89990000000;Bad phone without plus;false
+INTERNAL;;Empty recipient;false
+EMAIL;admin@example.com;;false
+# === Дополнительные строки для варианта 24 (SMS -> EMAIL fallback) ===
+SMS;backup@example.com;SMS failed fallback to email;true
+SMS;invalid_both;Both SMS and EMAIL invalid;false
+EMAIL;boss@example.com;System notification;true

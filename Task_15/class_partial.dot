@@ -1,0 +1,19 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.35, ranksep=0.4];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+ch [label="{NotificationChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+em [label="{EmailChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#EAF2F8", color="#2F5597"];
+sms [label="{SmsChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#EAF2F8", color="#2F5597"];
+in [label="{InternalChannel||+ supports(NotificationRequest) boolean\l+ send(NotificationRequest) NotificationResult\l}", fillcolor="#EAF2F8", color="#2F5597"];
+f [label="{ChannelFactory||+ get(ChannelType) NotificationChannel\l}", fillcolor="#EAF2F8", color="#2F5597"];
+s [label="{NotificationService|- factory ChannelFactory\l|+ notify(NotificationRequest) NotificationResult\l- tryEmailFallback(NotificationRequest) NotificationResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+sc [label="{SelfCheck||+ main(String[]) void\l+ addSmsToEmailFallbackCount(NotificationResult) int\l}", fillcolor="#E2F0D9", color="#548235"];
+em -> ch [label="implements",arrowhead=empty,style=dashed];
+sms -> ch [label="implements",arrowhead=empty,style=dashed];
+in -> ch [label="implements",arrowhead=empty,style=dashed];
+f -> ch [label="creates",style=dashed,arrowhead=open];
+s -> f [label="1",arrowtail=odiamond,dir=both];
+s -> ch [label="uses",style=dashed,arrowhead=open];
+sc -> s [label="tests",style=dashed];
+}

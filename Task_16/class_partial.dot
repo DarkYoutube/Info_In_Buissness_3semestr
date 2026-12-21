@@ -1,0 +1,16 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.35, ranksep=0.4];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+p [label="{DocumentProcessor||+ process(Document) ProcessingResult\l}", fillcolor="#F7FBFF", color="#2F5597"];
+b [label="{BatchProcessor|- processor DocumentProcessor\l- lastExecutor ExecutorService\l|+ processAll(List[Document], int) BatchResult\l+ isLastExecutorShutdown() boolean\l}", fillcolor="#EAF2F8", color="#2F5597"];
+res [label="{BatchResult|- success AtomicInteger\l- errors ConcurrentMap\l- slowDocuments AtomicInteger\l|+ registerSuccess() void\l+ registerError(String, String) void\l+ registerSlowDocument() void\l+ addSlowDocumentCount(BatchResult) int\l}", fillcolor="#EAF2F8", color="#2F5597"];
+doc [label="{Document|- id String\l- sizeKb int\l- type String\l|}", fillcolor="#FFF2CC", color="#BF9000"];
+pr [label="{ProcessingResult|- documentId String\l- checksum long\l|}", fillcolor="#FFF2CC", color="#BF9000"];
+sc [label="{SelfCheck||+ main(String[]) void\l}", fillcolor="#E2F0D9", color="#548235"];
+b -> p [label="uses",arrowtail=odiamond,dir=both];
+b -> res [label="returns",style=dashed,arrowhead=open];
+p -> doc [label="reads",style=dashed];
+p -> pr [label="creates",style=dashed];
+sc -> b [label="tests",style=dashed];
+}
